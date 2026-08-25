@@ -45,7 +45,7 @@ rejects a Relay name not present in its configured exact map.
 Set `web-client.mode: builtin`, exact `public-origin`/`api-origin`, listener,
 WSS URLs, base64 Ed25519 server public key, positive profile generation, and a
 connection-token TTL no longer than one hour or the global auth maximum. The
-full example and field contract are in [`WEB-CLIENT.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/WEB-CLIENT.md)
+full example and field contract are in [`WEB-CLIENT.md`](../../WEB-CLIENT.md)
 and the [configuration reference](Configuration-Reference.md).
 
 `GET /config/v1.json` on the client origin contains public endpoints, public
