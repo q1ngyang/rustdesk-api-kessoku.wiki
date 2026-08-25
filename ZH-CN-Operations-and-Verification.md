@@ -81,4 +81,4 @@ v2.8.3 本机发布证据精确覆盖 RustDesk 1.4.9 强制 Relay 会话：`audi
 在 staging 恢复数据库、密钥、PKI、配置与旧镜像，记录 RTO/RPO、回滚 generation、客户端
 重新登录、负责人和 go/no-go 结论。完成后发布负责人才能批准 `RELEASE_STATUS`。
 
-日常详细清单见 [`OPERATOR-RUNBOOK.md`](../../OPERATOR-RUNBOOK.md)。
+日常详细清单见 [`OPERATOR-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/OPERATOR-RUNBOOK.md)。

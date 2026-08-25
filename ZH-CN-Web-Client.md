@@ -38,7 +38,7 @@ client origin 需要按 CSP 访问 HTTPS API origin，并通过 WSS 访问精确
 设置 `web-client.mode: builtin`，并配置精确 `public-origin`/`api-origin`、listener、WSS
 URL、base64 Ed25519 服务端公钥、正数 profile generation，以及不超过一小时和全局 auth
 上限的 connection-token TTL。完整示例见
-[`WEB-CLIENT.zh-CN.md`](../../WEB-CLIENT.zh-CN.md)与
+[`WEB-CLIENT.zh-CN.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/WEB-CLIENT.zh-CN.md)与
 [配置参数参考](ZH-CN-Configuration-Reference.md)。
 
 client origin 的 `GET /config/v1.json` 只包含公共端点、公钥/fingerprint、schema version 与

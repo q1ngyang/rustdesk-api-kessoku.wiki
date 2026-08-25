@@ -24,12 +24,12 @@ Never route port `21121` or the Control Agent through the public API path.
 
 ## Files
 
-- [`docker-compose.yaml`](../../docker-compose.yaml)
-- [`examples/compose.env.example`](../../examples/compose.env.example)
-- [`examples/config.docker-builtin.yaml`](../../examples/config.docker-builtin.yaml)
-- [`examples/Caddyfile.example`](../../examples/Caddyfile.example)
-- [`conf/config.yaml`](../../conf/config.yaml)
-- [`CONTAINER.md`](../../CONTAINER.md)
+- [`docker-compose.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/docker-compose.yaml)
+- [`examples/compose.env.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/compose.env.example)
+- [`examples/config.docker-builtin.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/config.docker-builtin.yaml)
+- [`examples/Caddyfile.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/Caddyfile.example)
+- [`conf/config.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/conf/config.yaml)
+- [`CONTAINER.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/CONTAINER.md)
 
 ## Prepare
 

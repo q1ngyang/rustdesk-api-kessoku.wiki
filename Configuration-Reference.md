@@ -3,7 +3,7 @@
 **English** | [简体中文](ZH-CN-Configuration-Reference.md)
 
 The complete annotated template is
-[`conf/config.yaml`](../../conf/config.yaml). Configuration is read from that
+[`conf/config.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/conf/config.yaml). Configuration is read from that
 YAML file and may be overridden with environment variables prefixed by
 `RUSTDESK_API_`; dots and hyphens become underscores.
 

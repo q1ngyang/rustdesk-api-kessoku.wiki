@@ -19,7 +19,7 @@ generation、key ID 和客户端矩阵。备份并实际恢复验证：
 
 切换镜像前，外部 MySQL 配置 `tls: "true"`（私有 PKI 再配置 `ca-file`），或 PostgreSQL
 配置 `sslmode: "verify-full"`（需要时配置 `ssl-root-cert`）。用精确数据库 DNS 名称检查证书
-SAN，并运行 [`MIGRATION.md`](../../MIGRATION.md)中的 OAuth 身份重复/空值查询。遇到外部
+SAN，并运行 [`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md)中的 OAuth 身份重复/空值查询。遇到外部
 身份冲突时 Kessoku 会停止，不会猜测合并方式。
 
 ## 升级顺序
@@ -42,7 +42,7 @@ SAN，并运行 [`MIGRATION.md`](../../MIGRATION.md)中的 OAuth 身份重复/�
 
 版本 302 为兼容数据库保留范围管理员和超管的 `is_admin=true` 镜像，因此 v2 可能把范围
 管理员提升为无限制管理员。首选恢复完整的升级前备份；如必须原地回退 v2，应先按
-[`MIGRATION-v3.0.1.zh-CN.md`](../../MIGRATION-v3.0.1.zh-CN.md)预处理，且禁止 v2/v3
+[`MIGRATION-v3.0.1.zh-CN.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION-v3.0.1.zh-CN.md)预处理，且禁止 v2/v3
 同时写入。
 
 v3.0.1 新凭据不会填写历史明文 token 列。旧应用无法重建或认证它们。v3.0.1 一旦签发
@@ -60,6 +60,6 @@ token，回滚旧应用必须使用匹配且经过验证的升级前数据库备
 6. 把批准的数据库备份恢复到隔离目标，验证后再切换旧应用。
 7. 验证管理/API 登录、token 失效、native/WSS audit、数据库行数以及不存在通用命令路由。
 
-详细流程见 [`MIGRATION-v3.0.1.zh-CN.md`](../../MIGRATION-v3.0.1.zh-CN.md)、
-[`MIGRATION.md`](../../MIGRATION.md)和
-[`ROLLBACK-RUNBOOK.md`](../../ROLLBACK-RUNBOOK.md)。
+详细流程见 [`MIGRATION-v3.0.1.zh-CN.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION-v3.0.1.zh-CN.md)、
+[`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md)和
+[`ROLLBACK-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/ROLLBACK-RUNBOOK.md)。

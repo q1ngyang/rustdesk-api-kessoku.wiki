@@ -2,7 +2,7 @@
 
 [English](Configuration-Reference.md) | **简体中文**
 
-完整注释模板为 [`conf/config.yaml`](../../conf/config.yaml)。程序读取该 YAML，也可用
+完整注释模板为 [`conf/config.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/conf/config.yaml)。程序读取该 YAML，也可用
 `RUSTDESK_API_` 前缀的环境变量覆盖；点和连字符会转换为下划线。
 
 示例：

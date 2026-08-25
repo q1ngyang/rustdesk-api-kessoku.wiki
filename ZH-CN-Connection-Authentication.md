@@ -49,5 +49,5 @@ POST /api/internal/v1/auth/introspect
 enforce 模式的 cache miss 遇到未知/过期 key 或已配置 introspection 故障时不得静默放行。
 应在变更控制下退回 `audit`，不能绕过 TLS 验证或公开 introspection。
 
-详见 [`MIGRATION.md`](../../MIGRATION.md)和
-[`ROLLBACK-RUNBOOK.md`](../../ROLLBACK-RUNBOOK.md)。
+详见 [`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md)和
+[`ROLLBACK-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/ROLLBACK-RUNBOOK.md)。

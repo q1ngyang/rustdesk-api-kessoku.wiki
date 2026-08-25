@@ -23,7 +23,7 @@ Before changing the image, configure external MySQL with `tls: "true"` (and
 `ca-file` for private PKI), or PostgreSQL with `sslmode: "verify-full"` (and
 `ssl-root-cert` when needed). Test the exact database DNS name against its
 certificate SAN. Also run the duplicate/empty OAuth identity queries in
-[`MIGRATION.md`](../../MIGRATION.md); Kessoku stops instead of guessing how to
+[`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md); Kessoku stops instead of guessing how to
 merge a conflicting external identity.
 
 ## Upgrade sequence
@@ -52,7 +52,7 @@ Version 302 keeps `is_admin=true` for scoped and super administrators as a
 database compatibility mirror. A v2 binary can therefore grant a scoped
 administrator unrestricted access. Prefer restoring the complete pre-upgrade
 backup. If an in-place v2 rollback is unavoidable, follow
-[`MIGRATION-v3.0.1.md`](../../MIGRATION-v3.0.1.md) before starting v2, and never
+[`MIGRATION-v3.0.1.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION-v3.0.1.md) before starting v2, and never
 run v2 and v3 writers together.
 
 New v3.0.1 credentials leave the historical plaintext token column empty.
@@ -76,6 +76,6 @@ require re-login.
 7. Verify admin/API login, token invalidation, native/WSS audit behavior,
    database row counts, and the absence of generic command routes.
 
-See [`MIGRATION-v3.0.1.md`](../../MIGRATION-v3.0.1.md),
-[`MIGRATION.md`](../../MIGRATION.md), and
-[`ROLLBACK-RUNBOOK.md`](../../ROLLBACK-RUNBOOK.md) for the detailed procedures.
+See [`MIGRATION-v3.0.1.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION-v3.0.1.md),
+[`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md), and
+[`ROLLBACK-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/ROLLBACK-RUNBOOK.md) for the detailed procedures.

@@ -23,12 +23,12 @@ Kessoku ─ 私有 mTLS + scoped JWT ─ Starry Control Agent
 
 ## 文件
 
-- [`docker-compose.yaml`](../../docker-compose.yaml)
-- [`examples/compose.env.example`](../../examples/compose.env.example)
-- [`examples/config.docker-builtin.yaml`](../../examples/config.docker-builtin.yaml)
-- [`examples/Caddyfile.example`](../../examples/Caddyfile.example)
-- [`conf/config.yaml`](../../conf/config.yaml)
-- [`CONTAINER.zh-CN.md`](../../CONTAINER.zh-CN.md)
+- [`docker-compose.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/docker-compose.yaml)
+- [`examples/compose.env.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/compose.env.example)
+- [`examples/config.docker-builtin.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/config.docker-builtin.yaml)
+- [`examples/Caddyfile.example`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/examples/Caddyfile.example)
+- [`conf/config.yaml`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/conf/config.yaml)
+- [`CONTAINER.zh-CN.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/CONTAINER.zh-CN.md)
 
 ## 准备
 

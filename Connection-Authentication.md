@@ -58,5 +58,5 @@ Unknown/stale keys and configured introspection failure cannot silently allow a
 cache miss in enforce mode. Roll back enforcement to `audit` under change
 control; do not bypass TLS verification or publish introspection publicly.
 
-See [`MIGRATION.md`](../../MIGRATION.md) and
-[`ROLLBACK-RUNBOOK.md`](../../ROLLBACK-RUNBOOK.md).
+See [`MIGRATION.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/MIGRATION.md) and
+[`ROLLBACK-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/ROLLBACK-RUNBOOK.md).

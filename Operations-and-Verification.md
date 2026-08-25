@@ -97,4 +97,4 @@ Record RTO/RPO, rollback generation, client re-login behavior, owners, and the
 go/no-go decision. Only then may the release owner approve `RELEASE_STATUS`.
 
 The detailed normal-operation checklist is
-[`OPERATOR-RUNBOOK.md`](../../OPERATOR-RUNBOOK.md).
+[`OPERATOR-RUNBOOK.md`](https://github.com/q1ngyang/rustdesk-api-kessoku/blob/v3.0.1/OPERATOR-RUNBOOK.md).
