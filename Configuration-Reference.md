@@ -129,10 +129,22 @@ maintenance restart.
 
 ## Operator-managed system settings
 
-Super administrators manage announcements, IP information, login lifetimes,
-and record-retention periods under **System management** in `/dash/`. Web and
-native-client lifetimes may be shortened independently but cannot exceed the
-deployment-owned `auth.maximum-token-ttl`. Token cleanup never removes an
+Super administrators manage login protection, session lifetimes and retention
+in Platform settings. The initial limit comes from `auth.maximum-token-ttl`.
+The active limit and individual web and client lifetimes can be changed there.
+
+Web password sign-in and self-registration use a four-digit image code by
+default. Each code is valid for five minutes and one attempt, for its original
+purpose only. Switching it off keeps email mandatory for registration and
+leaves failed-login limits active. By default ten failed attempts from an IP
+in ten minutes block sign-in for thirty minutes. Incorrect codes count too.
+A legacy `app.ban-threshold` of zero selects ten. Limits are per process and
+per source IP, so check your reverse proxy settings for shared networks.
+`app.captcha-threshold` is the additional password failure threshold for
+native and built-in remote clients. Use −1 for the temporary block alone.
+Zero blocks client password sign-in.
+
+Token cleanup never removes an
 active session; its retention clock starts after expiry or revocation. GeoIP sources must be public
 HTTPS MMDB URLs; downloads are limited to 128 MiB, validated before atomic
 replacement, and refreshed every 1–2160 hours. The default City and ASN files

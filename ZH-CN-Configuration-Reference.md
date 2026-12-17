@@ -52,8 +52,8 @@ Compose 检查只能发现编排和变量语法问题，不能证明域名、公
 | `app.web-client` | `0` | 已废弃的兼容键，必须为 `0`；浏览器客户端改用根级 `web-client.mode` |
 | `app.register` | `false` | 是否允许用户从登录页自行注册 |
 | `app.register-status` | `1` | 新注册用户状态：`1` 启用，`2` 禁用/待审核 |
-| `app.captcha-threshold` | `3` | 同一地址连续失败多少次后要求验证码；小于 `0` 关闭，`0` 始终要求 |
-| `app.ban-threshold` | `10`（推荐） | 失败多少次后临时封禁；`0` 关闭封禁。应大于验证码阈值 |
+| `app.captcha-threshold` | `3` | 原生和内置远控客户端的密码失败限制。同一 IP 达到次数后需等待统计窗口结束，`-1` 仅使用临时封禁，`0` 阻止客户端密码登录。网页验证码另设 |
+| `app.ban-threshold` | `10`（推荐） | 登录失败多少次后临时限制该来源 IP。旧值 `0` 使用默认 10 次，输错网页验证码也计入 |
 | `app.show-swagger` | `0` | `1` 开放 API/管理接口调试页；公网生产环境保持 `0` |
 | `app.token-expire` | `168h` | 数据库会话到期时间；使用新认证方案时建议与 `auth.access-token-ttl` 一致 |
 | `app.web-sso` | `true` | 允许已登录管理后台复用网页登录状态 |
@@ -197,7 +197,7 @@ postgresql:
 | `auth.issuer` | `https://api.example.com` | 必须是绝对 HTTPS 地址，不含凭据、查询或片段 |
 | `auth.audiences` | `kessoku-api`、`rustdesk-connect` | 两项都必须存在且不能重复 |
 | `auth.access-token-ttl` | `168h` | 普通登录令牌有效期，不得超过最大值 |
-| `auth.maximum-token-ttl` | `168h` | 所有签发令牌的上限 |
+| `auth.maximum-token-ttl` | `168h` | 初始签发上限，平台设置可调整 |
 | `auth.clock-skew` | `30s` | 时钟容差，范围 0～5 分钟；各服务器仍需 NTP 同步 |
 | `auth.max-token-bytes` | `8192` | 最大 8192 字节 |
 | `auth.legacy-token-read-enabled` | 新部署 `false` | 仅旧版不透明令牌迁移窗口使用；迁移后关闭 |
@@ -329,9 +329,9 @@ server-control:
 
 ## 后台平台设置
 
-超级管理员在 `/dash/` 的“系统管理”中维护公告、IP 信息、登录有效期和数据保留策略。
-网页与官方客户端登录时长可以分别缩短，但不能超过部署配置
-`auth.maximum-token-ttl`。用户 Token 只会在会话过期或撤销后开始计算保留期，不会清理
+超级管理员可以在“平台设置”调整登录保护、登录有效期和数据保留策略。网页密码登录和注册默认使用相同的四位数字图形验证码。验证码限用一次，五分钟有效，两种用途分开验证。关闭开关后注册仍然要求邮箱，连续登录失败的限制也会保留。默认在十分钟内累计十次失败后限制该 IP 三十分钟。共用出口的用户会共享次数。限制按 Kessoku 进程统计，反向代理需正确传递真实来源。
+
+`auth.maximum-token-ttl` 提供初始上限。调整上限后可以在生效范围内分别设置网页与客户端登录时长。用户 Token 只会在会话过期或撤销后开始计算保留期，不会清理
 仍有效的会话；连接、文件、登录和 Starry 控制审计按创建时间分批清理。GeoIP 只接受
 公网 HTTPS MMDB 地址；单文件下载上限 128 MiB，验证成功后原子替换，可设置 1～2160
 小时的自动更新周期。默认 City/ASN 数据来自 P3TERX GeoLite 镜像。这些设置保存在数据库
